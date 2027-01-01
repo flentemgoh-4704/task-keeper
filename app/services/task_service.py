@@ -14,7 +14,8 @@ def get_task(db: Session, task_id: int) -> Task | None:
 
 def create_task(db: Session, title: str, tag_names: list[str]) -> Task:
     tags: list[Tag] = []
-    for name in tag_names:
+    # 같은 태그가 여러 번 들어와도 한 번만 연결합니다(입력 순서 유지).
+    for name in dict.fromkeys(tag_names):
         tag = db.query(Tag).filter(Tag.name == name).first()
         if tag is None:
             tag = Tag(name=name)
