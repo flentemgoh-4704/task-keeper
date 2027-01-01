@@ -31,5 +31,5 @@ def test_list_tasks_query_count_is_constant(client, db_session, task_count):
     body = res.json()
     assert len(body) == task_count
     assert all({t["name"] for t in task["tags"]} == {"개인", "긴급"} for task in body)
-    # 할 일 목록 1번 + 태그 일괄 조회 1번
+    # 할 일 목록 1번 + 태그 일괄 조회 1번 (500개 이하 기준, selectinload는 500개씩 묶어 조회)
     assert len(selects) == 2
