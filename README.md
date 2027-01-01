@@ -21,6 +21,7 @@ task-keeper/
 │   └── seed.py              # 데모 데이터 생성
 ├── tests/
 │   ├── conftest.py          # 메모리 DB, 테스트 클라이언트
+│   ├── test_create_task_tags.py  # 중복 태그 처리 확인
 │   ├── test_list_tasks_queries.py  # 목록 조회 쿼리 수 확인
 │   └── test_smoke.py        # 기본 동작 확인
 ├── pyproject.toml          # 의존성과 프로젝트 메타데이터
